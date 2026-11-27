@@ -1,0 +1,547 @@
+[
+  {
+    "name": "exit-and-partial-return",
+    "initial": {
+      "pool": "STAKE",
+      "share_unit": "1000000",
+      "token_unit": "1000000",
+      "holders": [
+        {
+          "id": "u1",
+          "shares": "60000000"
+        },
+        {
+          "id": "u2",
+          "shares": "40000000"
+        }
+      ],
+      "validators": [
+        {
+          "id": "v1",
+          "active": "60000000",
+          "exit_capacity": "20000000",
+          "withdraw_delay": 2,
+          "liability_window": 4
+        },
+        {
+          "id": "v2",
+          "active": "40000000",
+          "exit_capacity": "30000000",
+          "withdraw_delay": 3,
+          "liability_window": 5
+        }
+      ],
+      "cash": "0",
+      "epoch": 10,
+      "rule": "common-nav-at-request-epoch",
+      "claim_priority": "request_epoch_then_request_id"
+    },
+    "deliveries": [
+      {
+        "delivery_id": "exit-and-partial-return-001",
+        "received_at": "2026-10-20T09:00:01Z",
+        "type": "reward",
+        "data": {
+          "id": "rw10",
+          "validator": "v1",
+          "earned_epoch": 10,
+          "amount": "3000000"
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "exit_request",
+        "data": {
+          "id": "x1",
+          "holder": "u1",
+          "shares": "30000000",
+          "epoch": 10
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-003",
+        "received_at": "2026-10-20T09:00:03Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 11
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-004",
+        "received_at": "2026-10-20T09:00:04Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve1",
+          "validator": "v1",
+          "epoch": 11,
+          "amount": "20000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-005",
+        "received_at": "2026-10-20T09:00:05Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve2",
+          "validator": "v2",
+          "epoch": 11,
+          "amount": "10000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-006",
+        "received_at": "2026-10-20T09:00:06Z",
+        "type": "transfer",
+        "data": {
+          "id": "st1",
+          "from_holder": "u2",
+          "to_holder": "u3",
+          "shares": "10000000"
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-007",
+        "received_at": "2026-10-20T09:00:07Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-008",
+        "received_at": "2026-10-20T09:00:08Z",
+        "type": "validator_return",
+        "data": {
+          "id": "vr1",
+          "exit_id": "ve1",
+          "amount": "20000000",
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-009",
+        "received_at": "2026-10-20T09:00:09Z",
+        "type": "pay_request",
+        "data": {
+          "claim": "x1",
+          "max_amount": "18000000"
+        }
+      },
+      {
+        "delivery_id": "exit-and-partial-return-010",
+        "received_at": "2026-10-20T09:00:10Z",
+        "type": "payment_result",
+        "data": {
+          "id": "p1",
+          "claim": "x1",
+          "amount": "18000000",
+          "status": "unknown"
+        }
+      }
+    ]
+  },
+  {
+    "name": "slash-after-partial-pay",
+    "initial": {
+      "pool": "STAKE",
+      "share_unit": "1000000",
+      "token_unit": "1000000",
+      "holders": [
+        {
+          "id": "u1",
+          "shares": "60000000"
+        },
+        {
+          "id": "u2",
+          "shares": "40000000"
+        }
+      ],
+      "validators": [
+        {
+          "id": "v1",
+          "active": "60000000",
+          "exit_capacity": "20000000",
+          "withdraw_delay": 2,
+          "liability_window": 4
+        },
+        {
+          "id": "v2",
+          "active": "40000000",
+          "exit_capacity": "30000000",
+          "withdraw_delay": 3,
+          "liability_window": 5
+        }
+      ],
+      "cash": "0",
+      "epoch": 10,
+      "rule": "common-nav-at-request-epoch",
+      "claim_priority": "request_epoch_then_request_id"
+    },
+    "deliveries": [
+      {
+        "delivery_id": "slash-after-partial-pay-001",
+        "received_at": "2026-10-20T09:00:01Z",
+        "type": "reward",
+        "data": {
+          "id": "rw10",
+          "validator": "v1",
+          "earned_epoch": 10,
+          "amount": "3000000"
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "exit_request",
+        "data": {
+          "id": "x1",
+          "holder": "u1",
+          "shares": "30000000",
+          "epoch": 10
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-003",
+        "received_at": "2026-10-20T09:00:03Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 11
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-004",
+        "received_at": "2026-10-20T09:00:04Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve1",
+          "validator": "v1",
+          "epoch": 11,
+          "amount": "20000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-005",
+        "received_at": "2026-10-20T09:00:05Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve2",
+          "validator": "v2",
+          "epoch": 11,
+          "amount": "10000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-006",
+        "received_at": "2026-10-20T09:00:06Z",
+        "type": "transfer",
+        "data": {
+          "id": "st1",
+          "from_holder": "u2",
+          "to_holder": "u3",
+          "shares": "10000000"
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-007",
+        "received_at": "2026-10-20T09:00:07Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-008",
+        "received_at": "2026-10-20T09:00:08Z",
+        "type": "validator_return",
+        "data": {
+          "id": "vr1",
+          "exit_id": "ve1",
+          "amount": "20000000",
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-009",
+        "received_at": "2026-10-20T09:00:09Z",
+        "type": "pay_request",
+        "data": {
+          "claim": "x1",
+          "max_amount": "18000000"
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-010",
+        "received_at": "2026-10-20T09:00:10Z",
+        "type": "payment_result",
+        "data": {
+          "id": "p1",
+          "claim": "x1",
+          "amount": "18000000",
+          "status": "unknown"
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-011",
+        "received_at": "2026-10-20T09:00:11Z",
+        "type": "deposit",
+        "data": {
+          "id": "new1",
+          "holder": "u4",
+          "amount": "25000000",
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-012",
+        "received_at": "2026-10-20T09:00:12Z",
+        "type": "slash",
+        "data": {
+          "id": "sl1",
+          "validator": "v1",
+          "offence_epoch": 10,
+          "amount": "9000000",
+          "announced_epoch": 14
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-013",
+        "received_at": "2026-10-20T09:00:13Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 14
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-014",
+        "received_at": "2026-10-20T09:00:14Z",
+        "type": "validator_return",
+        "data": {
+          "id": "vr2",
+          "exit_id": "ve2",
+          "amount": "10000000",
+          "epoch": 14
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-015",
+        "received_at": "2026-10-20T09:00:15Z",
+        "type": "activation",
+        "data": {
+          "deposit": "new1",
+          "validator": "v2",
+          "amount": "25000000",
+          "epoch": 14
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-016",
+        "received_at": "2026-10-20T09:00:16Z",
+        "type": "payment_result",
+        "data": {
+          "id": "p1",
+          "claim": "x1",
+          "amount": "18000000",
+          "status": "paid"
+        }
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-017",
+        "received_at": "2026-10-20T09:00:17Z",
+        "type": "restart",
+        "data": {}
+      },
+      {
+        "delivery_id": "slash-after-partial-pay-018",
+        "received_at": "2026-10-20T09:00:18Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 17
+        }
+      }
+    ]
+  },
+  {
+    "name": "late-reward",
+    "initial": {
+      "pool": "STAKE",
+      "share_unit": "1000000",
+      "token_unit": "1000000",
+      "holders": [
+        {
+          "id": "u1",
+          "shares": "60000000"
+        },
+        {
+          "id": "u2",
+          "shares": "40000000"
+        }
+      ],
+      "validators": [
+        {
+          "id": "v1",
+          "active": "60000000",
+          "exit_capacity": "20000000",
+          "withdraw_delay": 2,
+          "liability_window": 4
+        },
+        {
+          "id": "v2",
+          "active": "40000000",
+          "exit_capacity": "30000000",
+          "withdraw_delay": 3,
+          "liability_window": 5
+        }
+      ],
+      "cash": "0",
+      "epoch": 10,
+      "rule": "common-nav-at-request-epoch",
+      "claim_priority": "request_epoch_then_request_id"
+    },
+    "deliveries": [
+      {
+        "delivery_id": "late-reward-001",
+        "received_at": "2026-10-20T09:00:01Z",
+        "type": "reward",
+        "data": {
+          "id": "rw10",
+          "validator": "v1",
+          "earned_epoch": 10,
+          "amount": "3000000"
+        }
+      },
+      {
+        "delivery_id": "late-reward-002",
+        "received_at": "2026-10-20T09:00:02Z",
+        "type": "exit_request",
+        "data": {
+          "id": "x1",
+          "holder": "u1",
+          "shares": "30000000",
+          "epoch": 10
+        }
+      },
+      {
+        "delivery_id": "late-reward-003",
+        "received_at": "2026-10-20T09:00:03Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 11
+        }
+      },
+      {
+        "delivery_id": "late-reward-004",
+        "received_at": "2026-10-20T09:00:04Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve1",
+          "validator": "v1",
+          "epoch": 11,
+          "amount": "20000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "late-reward-005",
+        "received_at": "2026-10-20T09:00:05Z",
+        "type": "validator_exit",
+        "data": {
+          "id": "ve2",
+          "validator": "v2",
+          "epoch": 11,
+          "amount": "10000000",
+          "request_refs": [
+            "x1"
+          ]
+        }
+      },
+      {
+        "delivery_id": "late-reward-006",
+        "received_at": "2026-10-20T09:00:06Z",
+        "type": "reward",
+        "data": {
+          "id": "rw9",
+          "validator": "v2",
+          "earned_epoch": 9,
+          "amount": "1000000"
+        }
+      },
+      {
+        "delivery_id": "late-reward-007",
+        "received_at": "2026-10-20T09:00:07Z",
+        "type": "reward_revision",
+        "data": {
+          "id": "rw10",
+          "revision": 2,
+          "validator": "v1",
+          "earned_epoch": 10,
+          "amount": "2000000"
+        }
+      },
+      {
+        "delivery_id": "late-reward-008",
+        "received_at": "2026-10-20T09:00:08Z",
+        "type": "transfer",
+        "data": {
+          "id": "st1",
+          "from_holder": "u2",
+          "to_holder": "u3",
+          "shares": "10000000"
+        }
+      },
+      {
+        "delivery_id": "late-reward-009",
+        "received_at": "2026-10-20T09:00:09Z",
+        "type": "advance_epoch",
+        "data": {
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "late-reward-010",
+        "received_at": "2026-10-20T09:00:10Z",
+        "type": "validator_return",
+        "data": {
+          "id": "vr1",
+          "exit_id": "ve1",
+          "amount": "20000000",
+          "epoch": 13
+        }
+      },
+      {
+        "delivery_id": "late-reward-011",
+        "received_at": "2026-10-20T09:00:11Z",
+        "type": "pay_request",
+        "data": {
+          "claim": "x1",
+          "max_amount": "18000000"
+        }
+      },
+      {
+        "delivery_id": "late-reward-012",
+        "received_at": "2026-10-20T09:00:12Z",
+        "type": "payment_result",
+        "data": {
+          "id": "p1",
+          "claim": "x1",
+          "amount": "18000000",
+          "status": "unknown"
+        }
+      }
+    ]
+  }
+]
